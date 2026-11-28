@@ -1,70 +1,96 @@
-# Getting Started with Create React App
+# 📚 Library Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Interfaz web de un sistema personal de gestión de biblioteca: organiza tus libros, lleva el progreso de lectura y consulta estadísticas de lo que has leído.
 
-## Available Scripts
+Este repositorio es el **frontend** (React). El API REST vive en [library-backend](https://github.com/iisalr/library-backend).
 
-In the project directory, you can run:
+🔗 Demo del frontend: https://iisalr.github.io/library-frontend/
+> La demo en GitHub Pages solo sirve la interfaz. Los datos vienen del backend, que por defecto corre en `localhost:8080`, así que para verla funcionando debes levantar el backend localmente.
 
-### `npm start`
+## ✨ Funcionalidades
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Home**: página de bienvenida con accesos rápidos a las demás secciones.
+- **Mi Biblioteca**: listado de todos los libros con búsqueda por título o autor y filtro por estado (`WISHLIST`, `READING`, `COMPLETED`, `DNF`).
+- **Leyendo**: libros en curso con barra de progreso y actualización de la página actual.
+- **Estadísticas**: totales por estado y páginas leídas, con gráficos (barras y circular).
+- Agregar, editar y eliminar libros mediante modales (título, autor, ISBN, portada, género, páginas, rating, notas personales, etc.).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🛠️ Tecnologías
 
-### `npm test`
+- [React](https://react.dev/) 19 (Create React App / `react-scripts` 5)
+- [Axios](https://axios-http.com/) para el consumo del API
+- [Recharts](https://recharts.org/) para los gráficos
+- [lucide-react](https://lucide.dev/) para los íconos
+- Despliegue con `gh-pages`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 📁 Estructura
 
-### `npm run build`
+```
+src/
+├── components/     # Navigation, BookCard, AddBookModal, EditBookModal
+├── pages/          # Home, MyLibrary, CurrentlyReading, Stats
+├── services/
+│   └── api.js      # Cliente Axios y funciones del API de libros
+├── App.jsx         # Navegación entre páginas (estado local)
+└── index.js
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🚀 Cómo correrlo localmente
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Requisitos
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Node.js 18 o superior y npm
+- El [backend](https://github.com/iisalr/library-backend) corriendo en `http://localhost:8080`
 
-### `npm run eject`
+### Pasos
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+git clone https://github.com/iisalr/library-frontend.git
+cd library-frontend
+npm install
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+La app abre en http://localhost:3000.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+> El backend solo acepta peticiones (CORS) desde `http://localhost:3000`, por lo que el frontend debe correr en ese puerto.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Configurar la URL del API
 
-## Learn More
+La URL base está definida en `src/services/api.js`:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```js
+const API_URL = 'http://localhost:8080/api';
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Cámbiala si tu backend corre en otro host o puerto.
 
-### Code Splitting
+## 📜 Scripts disponibles
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+| Comando | Descripción |
+| --- | --- |
+| `npm start` | Servidor de desarrollo en el puerto 3000 |
+| `npm run build` | Build de producción en `build/` |
+| `npm test` | Ejecuta los tests |
+| `npm run deploy` | Publica el build en GitHub Pages |
 
-### Analyzing the Bundle Size
+## 🔌 Endpoints que consume
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Todos bajo `/api/books` del backend:
 
-### Making a Progressive Web App
+| Método | Ruta | Uso |
+| --- | --- | --- |
+| GET | `/books` | Listar libros |
+| POST | `/books` | Crear libro |
+| PUT | `/books/{id}` | Editar libro |
+| DELETE | `/books/{id}` | Eliminar libro |
+| PATCH | `/books/{id}/status?status=` | Cambiar estado |
+| PATCH | `/books/{id}/progress?currentPage=` | Actualizar progreso |
+| GET | `/books/currently-reading` | Libros en lectura |
+| GET | `/books/stats` | Estadísticas |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Consulta el README del backend para la lista completa.
 
-### Advanced Configuration
+## 👩‍💻 Autora
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Isabella** — [@iisalr](https://github.com/iisalr)
