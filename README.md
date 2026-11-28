@@ -18,7 +18,7 @@ Este repositorio es el **frontend** (React). El API REST vive en [library-backen
 ## 🛠️ Tecnologías
 
 - [React](https://react.dev/) 19 (Create React App / `react-scripts` 5)
-- [Axios](https://axios-http.com/) para el consumo del API
+- [Postman](https://postman-http.com/) para el consumo del API
 - [Recharts](https://recharts.org/) para los gráficos
 - [lucide-react](https://lucide.dev/) para los íconos
 - Despliegue con `gh-pages`
